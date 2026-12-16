@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suite PMO Antamina</title>
 <style>
   :root{
     --bg:#F1F4EF;--surface:#FFFFFF;--surface-2:#E9EEE6;--surface-3:#F6F8F3;
@@ -655,7 +661,7 @@ function hubHTML(){
      d:"Vacaciones, ausencias y relevos de los consultores. Mapa anual, radar de anticipación, control de accesos y checklist de traspaso.",
      stats:[pill("ok",consultores().length+" consultores"),pill(kp7?"warn":"muted",prox.length+" ausencias próximas"),pill("copper","Checklist de traspaso")]},
     {tool:"minutas",color:"var(--copper)",ic:"📝",t:"PMO Automa · Minutas",
-     d:"Actas con agenda, acuerdos y compromisos. Guardadas en base de datos y consultables como fuente histórica.",
+     d:"Actas con agenda, acuerdos y compromisos. "+(API.on?"Guardadas en base de datos":"Guardadas en este navegador")+" y consultables como fuente histórica.",
      stats:[pill("copper",DB.minutas.length+" actas"),pill(abiertos?"warn":"ok",abiertos+" compromisos abiertos"),
             pill(API.on?"info":"muted",API.on?"Base de datos":"Local")]},
     {tool:"tablero",color:"var(--deep)",ic:"▣",t:"Tablero ejecutivo",
@@ -691,7 +697,7 @@ function hubHTML(){
     '<span class="chip"><b>'+portafolios().length+'</b> portafolios</span>'+
     '<span class="chip"><b>'+consultores().length+'</b> consultores</span>'+
     '<span class="chip"><b>'+DB.minutas.length+'</b> minutas</span></div></div></div>'+
-    '<div class="page-head"><div><h2>Herramientas</h2><div class="sub">Tres herramientas conectadas que comparten los mismos datos</div></div></div>'+
+    '<div class="page-head"><div><h2>Herramientas</h2><div class="sub">Seis herramientas conectadas que comparten los mismos datos</div></div></div>'+
     '<div class="tgrid">'+cards+
       '<div class="tool-card soon"><div class="tico" style="background:var(--surface-2);color:var(--muted)">＋</div>'+
       '<h3 style="color:var(--muted)">Más herramientas</h3><div class="td">Siguientes automatizaciones de la PMO: reportes ejecutivos al cliente, gestión de riesgos y tablero de CAPEX.</div>'+
@@ -709,7 +715,7 @@ function posPct(s,end){
 }
 function panelHTML(){
   var t=today(),prox=proximas();
-  var kpAus=DB.ausencias.filter(function(a){return a.estado!=="Cerrada";}).length;
+  var kpAus=DB.ausencias.filter(function(a){return a.estado!=="Cerrada"&&pd(a.fechaInicio)<=t&&pd(a.fechaFin)>=t;}).length;
   var kp7=prox.filter(function(a){var d=diasEntre(t,pd(a.fechaInicio));return d>=0&&d<=7;}).length;
   var kpAcc=prox.reduce(function(s,a){return s+(a.accesos?a.accesos.filter(function(x){return x.estado!=="otorgado";}).length:0);},0);
   var kpSin=prox.filter(function(a){return estadoRelevo(a).k==="sinrelevo";}).length;

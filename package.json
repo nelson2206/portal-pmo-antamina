@@ -1,0 +1,28 @@
+{
+  "name": "antamina-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "worker.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/build.mjs && wrangler deploy",
+    "dev": "node scripts/build.mjs && wrangler dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nelson2206/portal-pmo-antamina.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nelson2206/portal-pmo-antamina/issues"
+  },
+  "homepage": "https://github.com/nelson2206/portal-pmo-antamina#readme",
+  "dependencies": {
+    "jose": "^6.3.1",
+    "wrangler": "^4.175.0"
+  },
+  "private": true
+}

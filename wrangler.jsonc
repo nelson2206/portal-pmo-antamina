@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "antamina-web",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "antamina.mbc-latam.com", "custom_domain": true }],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "mbc-latam.cloudflareaccess.com",
+    "ACCESS_AUD": "",
+    "DOMINIO_PERMITIDO": "@mbc-latam.com"
+  },
+  "observability": { "enabled": true }
+}
